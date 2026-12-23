@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora-suma</title>
+</head>
+<body>
+
+    <form method="POST">
+        {%csrf_token%}
+        <input type="text" name="n1" required>
+        <input type="text" name="n2" required>
+        <button type="submit" formaction="{% url 'sumar' %}">sumar</button>
+        <button type="submit" formaction="{% url 'restar' %}">restar</button>
+        <button type="submit" formaction="{% url 'clear' %}" formnovalidate>Limpiar</button>
+    </form>
+
+    {% for op in click%}
+        <p>{{op.id}}. Resultado: {{op.resultado}}</p>
+    {%empty%}
+        <p>No hay registros por operar</p>
+    {%endfor%}
+    
+</body>
+</html>
